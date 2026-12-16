@@ -15,6 +15,18 @@ const navigation = [ { href: "/", label: "Home" }, { href: "/about", label: "Abo
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/penguin-icon.png" />
     <title>{title}</title>
+    <script is:inline>
+      // Keep copied links clean without re-encoding other query parameters.
+      if (location.search) {
+        const params = location.search.slice(1).split("&");
+        const kept = params.filter((param) => !/^(?:utm_|fbclid(?:=|$))/i.test(param));
+        if (kept.length !== params.length) {
+          const url = new URL(location.href);
+          url.search = kept.join("&");
+          history.replaceState(history.state, "", url.href);
+        }
+      }
+    </script>
   </head>
 
   <body>
